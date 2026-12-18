@@ -2,6 +2,22 @@
 
 基于微信小程序原生框架与微信云开发（单云函数 + 云数据库）的羽毛球俱乐部运营工具，覆盖拼场预约、包场预约、会员卡券与余额、账单缴费、前台签到与包场计时、球费分摊和商家后台。
 
+## 页面截图
+
+> 截图取自微信开发者工具模拟器（iPhone 17），界面与数据均为测试环境。
+
+| 看板 | 拼场预约 | 包场预约 |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/board.jpg" width="240" alt="看板" /> | <img src="docs/screenshots/reserve.jpg" width="240" alt="拼场预约" /> | <img src="docs/screenshots/booking.jpg" width="240" alt="包场预约" /> |
+
+| 我的 | 卡券 | 余额充值 |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/me.jpg" width="240" alt="我的" /> | <img src="docs/screenshots/cards.jpg" width="240" alt="卡券" /> | <img src="docs/screenshots/wallet.jpg" width="240" alt="余额充值" /> |
+
+| 入场码 | 前台工作台 | 商家后台 |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/code.jpg" width="240" alt="入场码" /> | <img src="docs/screenshots/staff.jpg" width="240" alt="前台工作台" /> | <img src="docs/screenshots/owner.jpg" width="240" alt="商家后台" /> |
+
 ## 功能概览
 
 ### 用户端
@@ -56,6 +72,7 @@ yuzhandaodi/
 │   └── node_modules/             本地依赖（不入库，部署时需要）
 ├── project.config.example.json   项目配置示例（复制为 project.config.json）
 ├── .mcp.example.json             开发者工具 MCP 配置示例（复制为 .mcp.json）
+├── docs/screenshots/             README 页面截图
 ├── .gitignore
 └── README.md
 ```
