@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="card center">
+    <view class="booking-num">{{bookingFree}}</view>
+    <view class="muted">当前包场区空场地（块）</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">日期</view>
+      <picker mode="selector" range="{{dates}}" range-key="label" value="{{dateIndex}}" bindchange="onDateChange">
+        <view class="field-value">{{dates[dateIndex].label}} ▾</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">预计到场时段（半小时）</view>
+      <picker mode="selector" range="{{arriveSlots}}" value="{{arriveSlotIndex}}" bindchange="onArriveChange">
+        <view class="field-value">{{arriveSlots[arriveSlotIndex]}} ▾</view>
+      </picker>
+      <view class="period-info">当前时段：{{periodLabel}}，包场费 ¥{{price}}/小时</view>
+    </view>
+    <view class="field">
+      <view class="field-label">缴费方式</view>
+      <picker mode="selector" range="{{payMethods}}" value="{{payIndex}}" bindchange="onPayChange">
+        <view class="field-value">{{payMethods[payIndex]}} ▾</view>
+      </picker>
+      <view class="pay-hint">
+        <text>{{payHint}}</text>
+      </view>
+    </view>
+    <view class="field-hint">到场后由前台分配场地，扫码进场开始计时 1 小时</view>
+    <view class="btn btn-primary" bindtap="submit">确认包场预约</view>
+  </view>
+
+  <view class="section-title">包场预约记录</view>
+  <view class="card" wx:for="{{bookings}}" wx:key="_id">
+    <view class="between">
+      <view>
+        <view class="bk-slot">{{item.date}} {{item.arriveSlot}}</view>
+        <view class="muted">场地 {{item.courtId || '待分配'}} · {{item.status}}</view>
+        <view class="muted bk-pay">
+          <text>{{item.paid ? '已缴费' : '待缴费'}}</text>
+          <text wx:if="{{item.payMethod}}"> · {{item.payMethod}}</text>
+          <text wx:if="{{item.amount !== undefined && item.amount !== null}}"> · ¥{{item.amount}}</text>
+        </view>
+      </view>
+      <view>
+        <text class="tag {{item.status === '进行中' ? 'tag-green' : (item.status === '预约' ? 'tag-orange' : 'tag-gray')}}">{{item.status}}</text>
+        <view wx:if="{{item.mine && item.status === '预约'}}" class="btn btn-warn btn-sm cancel" data-id="{{item._id}}" bindtap="cancel">取消</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!bookings.length}}" class="empty">暂无包场预约</view>
+  <view class="foot-space"></view>
+</view>

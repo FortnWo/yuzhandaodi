@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="header">
+    <view class="header-title">羽战到底</view>
+    <view class="header-date">{{date}}</view>
+  </view>
+
+  <view class="actions card">
+    <view class="btn btn-primary" bindtap="onCheckin">签到入场</view>
+    <view class="btn btn-ghost" bindtap="onCheckout">签退离场</view>
+    <view class="btn btn-ghost" bindtap="goCode">入场码</view>
+  </view>
+
+  <view class="section-title">拼场实时</view>
+  <view class="slot-card card" wx:for="{{slots}}" wx:key="name">
+    <view class="between">
+      <view class="row">
+        <text class="slot-name">{{item.name}}场</text>
+        <text class="tag {{item.status === 'active' ? 'tag-green' : (item.status === 'upcoming' ? 'tag-orange' : 'tag-gray')}}">{{item.statusText}}</text>
+        <text wx:if="{{item.isFull}}" class="tag tag-red">满员</text>
+      </view>
+      <text class="muted">{{item.start}} - {{item.end}}</text>
+    </view>
+
+    <view class="metrics">
+      <view class="metric">
+        <view class="metric-num">{{item.attendance}}</view>
+        <view class="metric-label">场内人数</view>
+      </view>
+      <view class="metric">
+        <view class="metric-num">{{item.capacity - item.attendance > 0 ? item.capacity - item.attendance : 0}}</view>
+        <view class="metric-label">还可进入</view>
+      </view>
+      <view class="metric">
+        <view class="metric-num">{{item.light}}</view>
+        <view class="metric-label">应开灯</view>
+      </view>
+    </view>
+
+    <view class="between reserve-line">
+      <text class="muted">已预约 硬名额 {{item.reserved.hard}} / 软名额 {{item.reserved.soft}}</text>
+      <text class="muted">容量 {{item.capacity}} 人</text>
+    </view>
+  </view>
+
+  <view class="section-title">包场</view>
+  <view class="card between">
+    <view>
+      <view class="booking-num">{{bookingFree}} 块</view>
+      <view class="muted">空场地</view>
+    </view>
+    <view class="muted">进行中 {{bookingInProgress}} 块</view>
+  </view>
+
+  <view class="foot-space"></view>
+</view>

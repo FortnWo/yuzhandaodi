@@ -1,0 +1,107 @@
+/**app.wxss —— 全局样式**/
+page {
+  background: #f2f4f7;
+  font-size: 28rpx;
+  color: #1f2937;
+  --brand: #0f7b6c;
+  --brand-dark: #0b5f53;
+  --accent: #f59e0b;
+  --danger: #e11d48;
+  --muted: #8a8f99;
+  --line: #e7e9ee;
+}
+
+button {
+  background: initial;
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+button::after {
+  border: none;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(15, 30, 40, 0.04);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.btn-primary {
+  background: #0f7b6c;
+  color: #ffffff;
+}
+.btn-ghost {
+  background: #ffffff;
+  color: #0f7b6c;
+  border: 2rpx solid #0f7b6c;
+}
+.btn-warn {
+  background: #fef2f2;
+  color: #e11d48;
+  border: 2rpx solid #fecdd3;
+}
+.btn-sm {
+  height: 60rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+.tag-green { background: #ecfdf5; color: #0f7b6c; }
+.tag-orange { background: #fff7ed; color: #ea7a0c; }
+.tag-red { background: #fef2f2; color: #e11d48; }
+.tag-gray { background: #f2f4f7; color: #6b7280; }
+
+.muted { color: #8a8f99; }
+.section-title {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin: 28rpx 24rpx 12rpx;
+  font-weight: 600;
+}
+.empty {
+  text-align: center;
+  color: #b0b5bf;
+  padding: 60rpx 0;
+  font-size: 26rpx;
+}
+
+.input {
+  height: 84rpx;
+  background: #f5f6f8;
+  border-radius: 14rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}

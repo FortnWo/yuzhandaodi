@@ -1,0 +1,89 @@
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+.tabbar {
+  display: flex; background: #fff; border-bottom: 2rpx solid #eef0f3;
+  position: sticky; top: 0; z-index: 10;
+}
+.tab {
+  flex: 1; text-align: center; padding: 24rpx 0; font-size: 28rpx; color: #6b7280;
+}
+.tab-active { color: #0f7b6c; font-weight: 700; border-bottom: 4rpx solid #0f7b6c; }
+.section-title-in { font-size: 30rpx; font-weight: 700; margin-bottom: 16rpx; }
+.form-row { gap: 16rpx; margin: 16rpx 0 24rpx; }
+.picker { flex: 1; }
+.picker-value {
+  height: 72rpx; background: #f5f6f8; border-radius: 12rpx;
+  display: flex; align-items: center; justify-content: center; font-size: 26rpx;
+}
+.slot-head { font-size: 28rpx; font-weight: 700; margin-bottom: 12rpx; }
+.att-row {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12rpx;
+  padding: 16rpx 0; border-bottom: 2rpx solid #f5f6f8;
+}
+.att-row:last-child { border-bottom: none; }
+.att-left { display: flex; align-items: center; gap: 8rpx; }
+.att-name { font-weight: 600; margin-right: 8rpx; }
+.r-name { font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; }
+.assign-row { gap: 16rpx; margin-top: 16rpx; }
+.hint { margin-top: 16rpx; font-size: 24rpx; }
+.bill-amount { font-size: 32rpx; font-weight: 700; margin-right: 12rpx; }
+.gap { margin-top: 16rpx; }
+.foot-space { height: 20rpx; }
+
+/* 签到台：查询与候选 */
+.lookup-row { display: flex; align-items: center; gap: 16rpx; }
+.lookup-input { flex: 1; }
+.lookup-btn { width: 160rpx; height: 84rpx; flex: none; }
+.candidate-list { margin-top: 20rpx; }
+.candidate-title { font-size: 24rpx; margin-bottom: 12rpx; }
+.candidate-item {
+  padding: 20rpx; border-radius: 14rpx; background: #f5f6f8;
+  margin-bottom: 12rpx; border: 2rpx solid transparent;
+}
+.candidate-active { border-color: #0f7b6c; background: #ecfdf5; }
+.cand-tag { margin-left: 8rpx; }
+.cand-summary { font-size: 24rpx; margin-left: 12rpx; flex-shrink: 0; }
+
+/* 签到台：选中用户卡 */
+.selected-card {
+  margin-top: 20rpx; padding: 24rpx; border-radius: 16rpx;
+  background: #f8fafb; border: 2rpx solid #d7ece8;
+}
+.selected-name { font-size: 32rpx; margin-right: 8rpx; }
+.selected-meta { display: flex; align-items: center; gap: 12rpx; margin-top: 12rpx; font-size: 26rpx; }
+.selected-active { margin-top: 12rpx; }
+.selected-today { margin-top: 16rpx; padding-top: 16rpx; border-top: 2rpx solid #e7e9ee; }
+.small-title { font-size: 24rpx; margin-bottom: 8rpx; }
+.today-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10rpx; padding: 8rpx 0; font-size: 26rpx; }
+.signin-mode { display: flex; align-items: center; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; font-size: 24rpx; }
+.paid-tip { margin: 0 0 20rpx; }
+.signin-btn { margin-top: 16rpx; }
+.btn-disabled { opacity: 0.45; }
+.action-row { gap: 10rpx; flex-wrap: wrap; justify-content: flex-end; }
+.res-head { align-items: flex-start; gap: 12rpx; flex-wrap: wrap; }
+.res-info { flex: 1; min-width: 0; }
+
+/* 包场 */
+.booking-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; }
+.countdown-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16rpx; margin-top: 16rpx; }
+.countdown { font-size: 40rpx; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cd-running { color: #0f7b6c; }
+.cd-overtime { color: #e11d48; }
+.cd-waiting { color: #ea7a0c; font-size: 30rpx; }
+
+/* 账单 */
+.fee-input-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; }
+.fee-label { font-size: 28rpx; font-weight: 600; flex-shrink: 0; }
+.fee-input { flex: 1; }
+.fee-preview {
+  background: #f5f6f8; border-radius: 14rpx;
+  padding: 20rpx 24rpx; margin-bottom: 20rpx; font-size: 26rpx;
+}
+.fee-per { margin-top: 8rpx; font-weight: 600; color: #0f7b6c; }
+
+/* 充值 */
+.sale-picker { display: block; }
+.picker-full {
+  width: 100%; justify-content: space-between; box-sizing: border-box;
+  height: 84rpx; padding: 0 24rpx; border-radius: 14rpx;
+}

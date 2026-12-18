@@ -1,0 +1,29 @@
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+.tabbar { display: flex; background: #fff; border-bottom: 2rpx solid #eef0f3; }
+.tab { flex: 1; text-align: center; padding: 24rpx 0; font-size: 28rpx; color: #6b7280; }
+.tab-active { color: #0f7b6c; font-weight: 700; border-bottom: 4rpx solid #0f7b6c; }
+
+.report-title { font-size: 32rpx; font-weight: 700; margin-bottom: 20rpx; }
+.report-grid { display: flex; flex-wrap: wrap; margin-bottom: 16rpx; }
+.rg-item { width: 33.33%; text-align: center; padding: 16rpx 0; }
+.rg-num { font-size: 40rpx; font-weight: 700; color: #0f7b6c; }
+
+.section-title-in { font-size: 30rpx; font-weight: 700; margin-bottom: 8rpx; }
+.field-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 0; border-bottom: 2rpx solid #f5f6f8; font-size: 28rpx;
+}
+.mini-input {
+  width: 200rpx; height: 64rpx; background: #f5f6f8; border-radius: 12rpx;
+  padding: 0 16rpx; font-size: 26rpx; text-align: center;
+}
+.time-row { display: flex; align-items: center; gap: 12rpx; }
+.time-row .mini-input { width: 120rpx; }
+.r-name { font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; }
+.picker-value {
+  padding: 12rpx 24rpx; background: #f5f6f8; border-radius: 12rpx; font-size: 26rpx;
+}
+.sub-title { font-size: 24rpx; margin: 16rpx 0 4rpx; color: #6b7280; }
+.hint { margin-top: 16rpx; font-size: 24rpx; }
+.self-tag { padding: 12rpx 0; }
+.foot-space { height: 20rpx; }

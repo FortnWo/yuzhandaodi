@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/board/board",
+    "pages/reserve/reserve",
+    "pages/booking/booking",
+    "pages/me/me",
+    "pages/code/code",
+    "pages/coupon/coupon",
+    "pages/staff/staff",
+    "pages/owner/owner",
+    "pages/wallet/wallet",
+    "pages/cards/cards"
+  ],
+  "window": {
+    "backgroundColor": "#f2f4f7",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0f7b6c",
+    "navigationBarTitleText": "羽战到底",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8a8f99",
+    "selectedColor": "#0f7b6c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/board/board", "text": "看板" },
+      { "pagePath": "pages/reserve/reserve", "text": "拼场" },
+      { "pagePath": "pages/booking/booking", "text": "包场" },
+      { "pagePath": "pages/me/me", "text": "我的" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

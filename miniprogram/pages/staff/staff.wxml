@@ -1,0 +1,250 @@
+<view class="page">
+  <view class="tabbar">
+    <view wx:for="{{tabs}}" wx:key="*this" class="tab {{tab === index ? 'tab-active' : ''}}" data-tab="{{index}}" bindtap="switchTab">{{item}}</view>
+  </view>
+
+  <!-- 签到台 -->
+  <block wx:if="{{tab === 0}}">
+    <view class="card">
+      <view class="section-title-in">手动签到</view>
+      <view class="lookup-row">
+        <input class="input lookup-input" placeholder="会员码或姓名" value="{{searchKey}}" bindinput="onSearchInput" />
+        <view class="btn btn-primary lookup-btn" bindtap="doLookup">查询</view>
+      </view>
+
+      <view wx:if="{{lookupResults.length}}" class="candidate-list">
+        <view class="candidate-title muted">选择用户（{{lookupResults.length}} 个候选）</view>
+        <view
+          wx:for="{{lookupResults}}"
+          wx:key="_id"
+          wx:for-item="u"
+          wx:for-index="idx"
+          class="candidate-item {{selectedIndex === idx ? 'candidate-active' : ''}}"
+          data-index="{{idx}}"
+          bindtap="selectCandidate"
+        >
+          <view class="between">
+            <view class="row">
+              <text class="att-name">{{u.displayName}}</text>
+              <text class="muted">· {{u.code}}</text>
+              <text class="tag tag-gray cand-tag">{{u.gender || '男'}}</text>
+            </view>
+            <text class="muted cand-summary">{{u.summary}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{selectedUser}}" class="selected-card">
+        <view class="between">
+          <view class="row">
+            <text class="att-name selected-name">{{selectedUser.displayName}}</text>
+            <text class="tag tag-gray">{{selectedUser.gender || '男'}}</text>
+            <text class="tag {{selectedUser.hasUnpaidBill ? 'tag-red' : 'tag-green'}}">{{selectedUser.hasUnpaidText}}</text>
+          </view>
+          <text class="muted">会员码 {{selectedUser.code}}</text>
+        </view>
+        <view class="selected-meta">
+          <text>余额 ¥{{selectedUser.balance}}</text>
+        </view>
+        <view wx:if="{{selectedUser.activeAttendance}}" class="selected-active">
+          <text class="tag tag-orange">已在场（{{selectedUser.activeAttendance.slot}}）</text>
+        </view>
+        <view class="selected-today">
+          <view class="muted small-title">今日预约 / 包场</view>
+          <view wx:for="{{selectedUser.todayBookings}}" wx:key="_id" wx:for-item="b" class="today-line">
+            <text>包场 {{b.arriveSlot}}</text>
+            <text class="tag {{b.paid ? 'tag-green' : 'tag-orange'}}">{{b.paidLabel}}</text>
+            <text class="muted">{{b.payMethodLabel}}</text>
+            <text class="tag {{b.status === '进行中' ? 'tag-green' : (b.status === '预约' ? 'tag-orange' : 'tag-gray')}}">{{b.status}}</text>
+          </view>
+          <view wx:for="{{selectedUser.todayReservations}}" wx:key="_id" wx:for-item="r" class="today-line">
+            <text>{{r.slot}}场</text>
+            <text class="tag {{r.paid ? 'tag-green' : 'tag-orange'}}">{{r.paidLabel}}</text>
+            <text class="muted">{{r.payMethodLabel}}</text>
+            <text class="tag tag-gray">{{r.status}}</text>
+          </view>
+          <view wx:if="{{!selectedUser.todayBookings.length && !selectedUser.todayReservations.length}}" class="muted">今日暂无预约</view>
+        </view>
+
+        <view class="signin-mode">
+          <text class="tag {{bookingMode ? 'tag-green' : 'tag-orange'}}">{{bookingMode ? '包场签到' : '拼场签到'}}</text>
+          <text wx:if="{{bookingMode}}" class="muted">包场签到，预计到场 {{selectedBooking.arriveSlot}}</text>
+        </view>
+
+        <view class="row form-row">
+          <picker wx:if="{{!bookingMode}}" class="picker" mode="selector" range="{{slotNames}}" value="{{slotIndex}}" bindchange="onSlotChange">
+            <view class="picker-value">{{slotNames[slotIndex]}}场 ▾</view>
+          </picker>
+          <picker class="picker" mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+            <view class="picker-value">{{genderOptions[genderIndex]}} ▾</view>
+          </picker>
+          <picker wx:if="{{showPayPicker}}" class="picker" mode="selector" range="{{payOptions}}" value="{{payIndex}}" bindchange="onPayChange">
+            <view class="picker-value">{{payOptions[payIndex]}} ▾</view>
+          </picker>
+        </view>
+        <view wx:if="{{!showPayPicker}}" class="paid-tip">
+          <text class="tag tag-green">已付费预约，无需选择付款方式</text>
+        </view>
+      </view>
+
+      <view wx:if="{{!selectedUser}}" class="muted hint">输入会员码或姓名后点击「查询」，选择用户后签到。</view>
+
+      <view class="btn btn-primary signin-btn {{selectedUser && selectedUser.activeAttendance ? 'btn-disabled' : ''}}" bindtap="staffCheckin">签到入场</view>
+    </view>
+
+    <view class="section-title">在场人员（{{date}}）</view>
+    <block wx:if="{{hasAttendance}}">
+      <block wx:for="{{slots}}" wx:key="name" wx:for-item="slot">
+        <view class="card" wx:if="{{slot.attendance.length}}">
+          <view class="slot-head">{{slot.name}}场 · {{slot.attendance.length}} 人</view>
+          <view class="att-row" wx:for="{{slot.attendance}}" wx:key="_id" wx:for-item="a">
+            <view class="att-left">
+              <text class="att-name">{{a.nickname}}</text>
+              <text class="tag tag-gray">{{a.genderLabel}}</text>
+              <text class="tag {{a.paid ? 'tag-green' : 'tag-orange'}}">{{a.paidLabel}}</text>
+            </view>
+            <view class="row action-row">
+              <text class="muted">{{a.timeLabel}}</text>
+              <view wx:if="{{!a.paid && a.billId}}" class="btn btn-primary btn-sm" data-id="{{a.billId}}" bindtap="markPaid">标记已收款</view>
+              <view wx:if="{{!a.paid}}" class="btn btn-ghost btn-sm" bindtap="tapCoupon">核销券</view>
+              <view class="btn btn-warn btn-sm" data-id="{{a.userId}}" bindtap="staffCheckout">签退</view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:if="{{!hasAttendance}}" class="empty">暂无在场记录</view>
+
+    <view class="section-title">预约名单</view>
+    <view class="card" wx:for="{{reservations}}" wx:key="_id">
+      <view class="between res-head">
+        <view class="res-info">
+          <view class="r-name">{{item.nickname}} · {{item.slot}}场</view>
+          <view class="muted">{{item.payMethodLabel}} · {{item.paid ? '硬名额' : '软名额'}} · 到场时段 {{item.arriveLabel}}</view>
+        </view>
+        <view class="row action-row">
+          <text class="tag {{item.status === '有效' ? (item.paid ? 'tag-green' : 'tag-orange') : 'tag-gray'}}">{{item.status}}</text>
+          <text wx:if="{{item.overTime}}" class="tag tag-red">超时未到</text>
+          <view wx:if="{{item.status === '有效' && !item.paid}}" class="btn btn-warn btn-sm" data-id="{{item._id}}" bindtap="squeeze">挤占</view>
+          <view wx:if="{{!item.paid && (item.status === '有效' || item.status === '已到场') && item.billId}}" class="btn btn-primary btn-sm" data-id="{{item.billId}}" bindtap="markPaid">标记已收款</view>
+          <view wx:if="{{!item.paid && (item.status === '有效' || item.status === '已到场')}}" class="btn btn-ghost btn-sm" bindtap="tapCoupon">核销券</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!reservations.length}}" class="empty">暂无预约</view>
+  </block>
+
+  <!-- 包场 -->
+  <block wx:if="{{tab === 1}}">
+    <view class="card" wx:for="{{viewBookings}}" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="r-name">{{item.nickname}}</view>
+          <view class="muted">{{item.date}} {{item.arriveSlot}} · 场地 {{item.courtLabel}}</view>
+        </view>
+        <view class="row action-row">
+          <text wx:if="{{item.needAssignTag}}" class="tag tag-red">请分配场地</text>
+          <text class="tag {{item.statusClass}}">{{item.status}}</text>
+        </view>
+      </view>
+      <view class="booking-meta">
+        <text class="tag {{item.paid ? 'tag-green' : 'tag-orange'}}">{{item.paidText}}</text>
+        <text wx:if="{{item.payMethodLabel}}" class="muted">{{item.payMethodLabel}}</text>
+        <text class="bill-amount">{{item.amountLabel}}</text>
+      </view>
+      <view wx:if="{{item.pendingBillCount}}" class="row assign-row">
+        <text class="tag tag-red">有 {{item.pendingBillCount}} 笔待收</text>
+        <view class="btn btn-primary btn-sm" data-id="{{item.pendingBillId}}" bindtap="markPaid">标记已收款</view>
+        <view class="btn btn-ghost btn-sm" bindtap="tapCoupon">核销券</view>
+      </view>
+      <view wx:if="{{item.countdownText}}" class="countdown-row">
+        <text class="countdown {{item.countdownClass}}">{{item.countdownText}}</text>
+        <text wx:if="{{item.waitingTip}}" class="muted">{{item.waitingTip}}</text>
+      </view>
+      <view wx:if="{{item.canAssign}}" class="row assign-row">
+        <block wx:if="{{bookingCourts.length}}">
+          <picker class="picker" mode="selector" range="{{bookingCourts}}" range-key="name" value="{{item.courtIdx}}" data-id="{{item._id}}" bindchange="onCourtChange">
+            <view class="picker-value">{{bookingCourts[item.courtIdx] ? bookingCourts[item.courtIdx].name : '请选择场地'}} ▾</view>
+          </picker>
+          <view class="btn btn-primary btn-sm" data-id="{{item._id}}" bindtap="assignCourt">分配场地</view>
+        </block>
+        <view wx:else class="muted">暂无可分配的包场场地</view>
+      </view>
+      <view wx:if="{{item.canRenew || item.canFinish}}" class="row assign-row">
+        <view wx:if="{{item.canRenew}}" class="btn btn-ghost btn-sm" data-id="{{item._id}}" bindtap="renewBooking">续费1小时</view>
+        <view wx:if="{{item.canFinish}}" class="btn btn-warn btn-sm" data-id="{{item._id}}" bindtap="finishBooking">结束</view>
+      </view>
+    </view>
+    <view wx:if="{{!viewBookings.length}}" class="empty">暂无包场预约</view>
+  </block>
+
+  <!-- 账单 -->
+  <block wx:if="{{tab === 2}}">
+    <view class="card">
+      <view class="section-title-in">今晚球费</view>
+      <view class="fee-input-row">
+        <text class="fee-label">今晚总球费</text>
+        <input class="input fee-input" type="digit" placeholder="请输入今晚总球费" value="{{totalFee}}" bindinput="onTotalFeeInput" />
+      </view>
+      <view class="fee-preview">
+        <view>当前到场 {{feePreview.count}} 人（男 {{feePreview.male}} · 女 {{feePreview.female}}）</view>
+        <view class="fee-per">预计每人：男 ¥{{feePreview.maleFee}} / 女 ¥{{feePreview.femaleFee}}</view>
+      </view>
+      <view class="btn btn-primary" bindtap="makeBills">生成今晚球费账单</view>
+      <view wx:if="{{hasFeeBills}}" class="btn btn-warn gap" bindtap="revokeBills">撤销并重算</view>
+      <view class="muted hint">闭馆后由前台输入当晚总球费生成：女生比男生少 {{feeDiscount}} 元，余额够自动扣，不够标记欠费。</view>
+    </view>
+    <view class="card" wx:for="{{feeBills}}" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="r-name">{{item.nickname}}</view>
+          <view class="muted">球费</view>
+        </view>
+        <view class="row action-row">
+          <text class="bill-amount">{{item.amountLabel}}</text>
+          <text class="tag {{item.status === '已付' ? 'tag-green' : 'tag-red'}}">{{item.status}}</text>
+          <view wx:if="{{item.status === '待付'}}" class="btn btn-primary btn-sm" data-id="{{item._id}}" bindtap="markPaid">收款</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!feeBills.length}}" class="empty">暂无账单</view>
+  </block>
+
+  <!-- 充值 -->
+  <block wx:if="{{tab === 3}}">
+    <view class="card">
+      <view class="section-title-in">充值余额</view>
+      <input class="input" placeholder="会员码" value="{{rechargeKey}}" bindinput="onRechargeKey" />
+      <input class="input gap" type="digit" placeholder="充值金额" value="{{amount}}" bindinput="onAmount" />
+      <view class="btn btn-primary gap" bindtap="recharge">确认充值</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title-in">售卖卡券</view>
+      <input class="input" placeholder="会员码" value="{{saleKey}}" bindinput="onSaleKey" />
+      <picker class="sale-picker gap" mode="selector" range="{{cardTypeLabels}}" value="{{cardTypeIndex}}" bindchange="onCardTypeChange">
+        <view class="picker-value picker-full">{{cardTypeLabels[cardTypeIndex]}} ▾</view>
+      </picker>
+      <input class="input gap" type="number" placeholder="数量" value="{{saleCount}}" bindinput="onSaleCount" />
+      <view class="btn btn-primary gap" bindtap="sellCard">确认售卡（线下收款）</view>
+    </view>
+
+    <view class="section-title">待确认充值单</view>
+    <view class="card" wx:for="{{rechargeOrders}}" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="r-name">{{item.displayName}}</view>
+          <view class="muted">{{item.timeLabel}}</view>
+        </view>
+        <view class="row action-row">
+          <text class="bill-amount">{{item.amountLabel}}</text>
+          <view class="btn btn-primary btn-sm" data-id="{{item._id}}" bindtap="confirmOrder">确认到账</view>
+          <view class="btn btn-warn btn-sm" data-id="{{item._id}}" bindtap="rejectOrder">驳回</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!rechargeOrders.length}}" class="empty">暂无待确认充值单</view>
+  </block>
+
+  <view class="foot-space"></view>
+</view>

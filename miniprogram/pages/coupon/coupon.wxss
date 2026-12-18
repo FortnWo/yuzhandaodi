@@ -1,0 +1,23 @@
+.page { min-height: 100vh; padding-top: 40rpx; }
+.placeholder {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+.placeholder-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #ecfdf5;
+  color: #0f7b6c;
+  font-size: 52rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28rpx;
+}
+.placeholder-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+}

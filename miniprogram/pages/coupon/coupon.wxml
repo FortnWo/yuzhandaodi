@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="card placeholder">
+    <view class="placeholder-icon">券</view>
+    <view class="placeholder-title">团购券核销功能开发中，敬请期待</view>
+  </view>
+</view>

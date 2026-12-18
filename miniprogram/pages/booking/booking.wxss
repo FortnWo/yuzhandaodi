@@ -1,0 +1,25 @@
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+.center { text-align: center; }
+.booking-num { font-size: 72rpx; font-weight: 700; color: #0f7b6c; }
+.field { padding: 24rpx 0; border-bottom: 2rpx solid #f2f4f7; }
+.field-label { font-size: 24rpx; color: #8a8f99; margin-bottom: 12rpx; }
+.field-value { font-size: 30rpx; font-weight: 600; }
+.field-hint { font-size: 22rpx; color: #ea7a0c; margin: 12rpx 0 24rpx; }
+.period-info {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #0f7b6c;
+  font-weight: 600;
+}
+.pay-hint {
+  background: #f5f6f8;
+  border-radius: 14rpx;
+  padding: 16rpx 20rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-top: 14rpx;
+}
+.bk-slot { font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; }
+.bk-pay { margin-top: 6rpx; }
+.cancel { margin-top: 12rpx; }
+.foot-space { height: 20rpx; }

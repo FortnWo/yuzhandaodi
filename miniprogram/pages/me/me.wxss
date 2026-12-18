@@ -1,0 +1,36 @@
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+.profile .avatar {
+  width: 96rpx; height: 96rpx; border-radius: 50%;
+  background: #0f7b6c; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40rpx; font-weight: 700; margin-right: 24rpx;
+}
+.profile-info { flex: 1; }
+.nick { font-size: 32rpx; font-weight: 700; flex: 1; margin-right: 12rpx; }
+.gender-row { margin-top: 20rpx; }
+.gender-value { margin-left: 16rpx; font-weight: 600; }
+.stats { margin-top: 24rpx; border-top: 2rpx solid #f2f4f7; padding-top: 20rpx; }
+.stat { flex: 1; text-align: center; }
+.stat-num { font-size: 36rpx; font-weight: 700; color: #0f7b6c; }
+.card-brief {
+  display: flex; flex-wrap: wrap;
+  margin-top: 16rpx; padding-top: 16rpx;
+  border-top: 2rpx solid #f2f4f7;
+  font-size: 22rpx; color: #6b7280;
+}
+.card-brief-item { width: 33.33%; padding: 6rpx 0; }
+.banner {
+  background: #fef2f2; color: #e11d48; font-size: 24rpx;
+  padding: 20rpx 28rpx; margin: 0 24rpx 16rpx; border-radius: 14rpx;
+}
+.grid { display: flex; flex-wrap: wrap; }
+.grid-item {
+  width: 25%; text-align: center; padding: 20rpx 0; font-size: 26rpx; color: #1f2937;
+}
+.r-time { font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; }
+.bill-main { flex: 1; min-width: 0; margin-right: 12rpx; }
+.bill-type { margin-right: 12rpx; flex-shrink: 0; }
+.bill-time { margin-bottom: 0; }
+.bill-amount { font-size: 32rpx; font-weight: 700; margin-right: 16rpx; }
+.pay-btn { margin-left: 16rpx; }
+.foot-space { height: 20rpx; }

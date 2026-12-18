@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="card balance-card">
+    <view class="muted">当前余额</view>
+    <view class="balance-num">¥{{balance}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title-in">选择充值金额</view>
+    <view class="preset-grid">
+      <view
+        wx:for="{{presetAmounts}}"
+        wx:key="*this"
+        class="preset-item {{presetIndex === index ? 'preset-active' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectPreset"
+      >¥{{item}}</view>
+    </view>
+    <view class="field-label">自定义金额（整数 1–9999 元）</view>
+    <input
+      class="input"
+      type="number"
+      placeholder="输入充值金额"
+      value="{{customAmount}}"
+      bindinput="onCustomInput"
+    />
+    <view class="amount-preview" wx:if="{{amountNum > 0}}">
+      本次充值：<text class="amount-strong">¥{{amountNum}}</text>
+    </view>
+    <view class="btn btn-primary submit-btn {{submitting ? 'btn-disabled' : ''}}" bindtap="submit">提交充值申请</view>
+    <view class="notice">提交后请到前台付款，前台确认到账后余额自动增加，并自动抵扣待付账单。</view>
+  </view>
+
+  <view class="section-title">充值记录</view>
+  <view class="card order-item" wx:for="{{orders}}" wx:key="_id">
+    <view class="between">
+      <view>
+        <view class="order-amount">+¥{{item.amount}}</view>
+        <view class="muted order-time">{{item.timeLabel}}</view>
+      </view>
+      <view class="row">
+        <text class="tag {{item.statusTag}}">{{item.status}}</text>
+        <view wx:if="{{item.status === '待确认'}}" class="btn btn-warn btn-sm cancel-btn" data-id="{{item._id}}" bindtap="cancelOrder">取消申请</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!orders.length}}" class="empty">暂无充值记录</view>
+  <view class="foot-space"></view>
+</view>

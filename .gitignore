@@ -1,0 +1,18 @@
+# 依赖目录（部署云函数时本地保留，不入库）
+node_modules/
+cloudfunctions/*/node_modules/
+miniprogram/miniprogram_npm/
+
+# 本地私有配置与真实凭据（仓库仅保留 *.example.*）
+project.config.json
+project.private.config.json
+miniprogram/env.js
+.mcp.json
+.env
+.env.*
+
+# 日志与系统文件
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

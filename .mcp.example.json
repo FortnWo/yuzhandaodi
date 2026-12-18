@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wechat-devtools": {
+      "command": "wechatide",
+      "args": [
+        "mcp",
+        "--token=YOUR_WECHATIDE_MCP_TOKEN"
+      ]
+    }
+  }
+}

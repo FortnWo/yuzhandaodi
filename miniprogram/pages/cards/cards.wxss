@@ -1,0 +1,72 @@
+.page { min-height: 100vh; padding-bottom: 40rpx; }
+.section-title-in { font-size: 30rpx; font-weight: 700; }
+.balance-line { font-size: 26rpx; color: #6b7280; }
+.balance-strong { color: #0f7b6c; font-weight: 700; }
+.my-cards {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+.my-card-item {
+  width: 33.33%;
+  box-sizing: border-box;
+  padding: 16rpx 8rpx;
+  text-align: center;
+}
+.my-card-name { font-size: 24rpx; color: #1f2937; margin-bottom: 6rpx; }
+.my-card-count { font-size: 30rpx; font-weight: 700; color: #0f7b6c; }
+.my-card-zero .my-card-name,
+.my-card-zero .my-card-count { color: #b0b5bf; }
+.buy-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+.buy-item {
+  width: 31.5%;
+  box-sizing: border-box;
+  padding: 18rpx 8rpx;
+  text-align: center;
+  background: #f5f6f8;
+  border: 2rpx solid #f5f6f8;
+  border-radius: 14rpx;
+  margin-bottom: 16rpx;
+}
+.buy-item-active {
+  background: #ecfdf5;
+  border-color: #0f7b6c;
+}
+.buy-item-name { font-size: 24rpx; color: #1f2937; margin-bottom: 6rpx; }
+.buy-item-price { font-size: 26rpx; font-weight: 700; color: #0f7b6c; }
+.qty-row { margin-top: 8rpx; padding-top: 20rpx; border-top: 2rpx solid #f2f4f7; }
+.qty-label { font-size: 26rpx; color: #6b7280; }
+.qty-ctrl { }
+.qty-btn {
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  background: #f5f6f8;
+  border-radius: 12rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+.qty-input {
+  width: 120rpx;
+  height: 72rpx;
+  text-align: center;
+  margin: 0 16rpx;
+}
+.total-row { margin-top: 20rpx; font-size: 26rpx; }
+.total-amount { font-size: 36rpx; font-weight: 700; color: #0f7b6c; }
+.balance-row { margin-top: 8rpx; }
+.btn-disabled { opacity: 0.6; }
+.notice {
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+  line-height: 1.6;
+}
+.foot-space { height: 20rpx; }

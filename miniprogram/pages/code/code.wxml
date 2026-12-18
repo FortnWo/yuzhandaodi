@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="card center">
+    <view class="muted">我的会员码</view>
+    <view class="code">{{code}}</view>
+    <view class="muted">到场时向前台出示，前台可扫码/输入登记</view>
+  </view>
+
+  <view class="card">
+    <view class="btn btn-primary" bindtap="checkin">签到入场</view>
+    <view class="btn btn-ghost gap" bindtap="checkout">签退离场</view>
+    <view class="btn btn-ghost gap" bindtap="scan">扫门口二维码</view>
+  </view>
+
+  <view class="tip">门口可贴二维码：内容「YZDD:IN」表示入场、「YZDD:OUT」表示离场，扫码自动签到/签退。</view>
+</view>

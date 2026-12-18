@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="card">
+    <view class="between">
+      <view class="section-title-in">我的卡券</view>
+      <view class="balance-line">余额 <text class="balance-strong">¥{{balance}}</text></view>
+    </view>
+    <view class="my-cards">
+      <view class="my-card-item {{item.count > 0 ? '' : 'my-card-zero'}}" wx:for="{{cardsList}}" wx:key="key">
+        <view class="my-card-name">{{item.short}}</view>
+        <view class="my-card-count">×{{item.count}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title-in">购买卡券</view>
+    <view class="buy-list">
+      <view
+        wx:for="{{cardsList}}"
+        wx:key="key"
+        class="buy-item {{selectedKey === item.key ? 'buy-item-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="selectCard"
+      >
+        <view class="buy-item-name">{{item.short}}</view>
+        <view class="buy-item-price">¥{{item.price}}</view>
+      </view>
+    </view>
+
+    <view class="between qty-row">
+      <view class="qty-label">购买数量</view>
+      <view class="row qty-ctrl">
+        <view class="qty-btn" bindtap="decCount">-</view>
+        <input class="input qty-input" type="number" value="{{countRaw}}" bindinput="onCountInput" />
+        <view class="qty-btn" bindtap="incCount">+</view>
+      </view>
+    </view>
+
+    <view class="between total-row">
+      <text class="muted">合计金额</text>
+      <text class="total-amount">¥{{totalPrice}}</text>
+    </view>
+    <view class="between total-row balance-row">
+      <text class="muted">当前余额</text>
+      <text class="muted">¥{{balance}}</text>
+    </view>
+
+    <view class="btn btn-primary {{buying ? 'btn-disabled' : ''}}" bindtap="buy">余额购买</view>
+    <view class="notice">购买卡券将直接从余额扣款，不生成账单；余额不足时请先充值。</view>
+  </view>
+  <view class="foot-space"></view>
+</view>

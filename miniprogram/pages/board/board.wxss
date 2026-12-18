@@ -1,0 +1,67 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+.header {
+  background: linear-gradient(135deg, #0f7b6c, #0b5f53);
+  color: #ffffff;
+  padding: 60rpx 32rpx 40rpx;
+}
+.header-title {
+  font-size: 44rpx;
+  font-weight: 700;
+}
+.header-date {
+  font-size: 24rpx;
+  opacity: 0.85;
+  margin-top: 8rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+}
+.actions .btn {
+  flex: 1;
+}
+
+.slot-card {
+  margin-top: 0;
+  margin-bottom: 16rpx;
+}
+.slot-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-right: 12rpx;
+}
+.metrics {
+  display: flex;
+  margin: 24rpx 0;
+}
+.metric {
+  flex: 1;
+  text-align: center;
+}
+.metric-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #0f7b6c;
+}
+.metric-label {
+  font-size: 22rpx;
+  color: #8a8f99;
+  margin-top: 4rpx;
+}
+.reserve-line {
+  border-top: 2rpx solid #f2f4f7;
+  padding-top: 16rpx;
+  font-size: 22rpx;
+}
+.booking-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #0f7b6c;
+}
+.foot-space {
+  height: 20rpx;
+}

@@ -1,0 +1,89 @@
+<view class="page">
+  <block wx:if="{{user}}">
+    <view class="profile card">
+      <view class="row">
+        <view class="avatar">{{avatarText}}</view>
+        <view class="profile-info">
+          <view class="between">
+            <input class="nick" value="{{user.nickname}}" placeholder="点击填写昵称" bindinput="onNickInput" bindblur="saveNick" />
+            <text class="tag {{user.role === 'owner' ? 'tag-red' : (user.role === 'staff' ? 'tag-orange' : 'tag-green')}}">{{user.role === 'owner' ? '商家' : (user.role === 'staff' ? '前台' : '球友')}}</text>
+          </view>
+          <view class="muted">会员码 {{user.code}}</view>
+        </view>
+      </view>
+      <view class="row gender-row">
+        <text class="muted">性别</text>
+        <picker mode="selector" range="{{genderOptions}}" value="{{user.gender === '女' ? 1 : 0}}" bindchange="onGenderChange">
+          <view class="gender-value">{{user.gender}} ▾</view>
+        </picker>
+      </view>
+      <view class="row stats">
+        <view class="stat">
+          <view class="stat-num">{{user.balance || 0}}</view>
+          <view class="muted">余额</view>
+        </view>
+        <view class="stat">
+          <view class="stat-num">{{cardsTotal}}</view>
+          <view class="muted">卡券</view>
+        </view>
+      </view>
+      <view class="card-brief">
+        <view class="card-brief-item" wx:for="{{cardsList}}" wx:key="key">
+          <text class="{{item.count > 0 ? '' : 'muted'}}">{{item.short}} ×{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{user.hasUnpaidBill}}" class="banner">
+      <text>你有未结清账单，结清前将被禁止预约与入场。</text>
+    </view>
+
+    <view class="grid card">
+      <view class="grid-item" bindtap="goCode">入场码</view>
+      <view class="grid-item" bindtap="goCards">卡券</view>
+      <view class="grid-item" bindtap="goWallet">余额充值</view>
+      <view class="grid-item" bindtap="goCoupon">团购券</view>
+      <view wx:if="{{user.role === 'staff' || user.role === 'owner'}}" class="grid-item" bindtap="goStaff">前台工作台</view>
+      <view wx:if="{{user.role === 'owner'}}" class="grid-item" bindtap="goOwner">商家后台</view>
+    </view>
+
+    <view class="section-title">我的预约</view>
+    <view class="card" wx:for="{{reservations}}" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="r-time">{{item.timeLabel}}</view>
+          <view class="muted">{{item.payMethod}} · {{item.paid ? '已缴费' : '未缴费'}}</view>
+        </view>
+        <view class="row">
+          <text class="tag {{item.status === '有效' ? 'tag-green' : (item.status === '已到场' || item.status === '已离场' ? 'tag-orange' : 'tag-gray')}}">{{item.status}}</text>
+          <view wx:if="{{item.status === '有效'}}" class="btn btn-warn btn-sm" data-id="{{item._id}}" bindtap="cancelReserve">取消</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!reservations.length}}" class="empty">暂无预约</view>
+
+    <view class="section-title">账单</view>
+    <view class="card" wx:for="{{bills}}" wx:key="_id">
+      <view class="between">
+        <view class="bill-main">
+          <view class="row">
+            <text class="tag {{item.type === '球费' ? 'tag-gray' : 'tag-green'}} bill-type">{{item.typeLabel}}</text>
+            <text class="r-time bill-time">{{item.timeLabel}}</text>
+          </view>
+          <view class="muted">{{item.payMethod || ''}}</view>
+        </view>
+        <view class="row">
+          <text class="bill-amount">¥{{item.amount}}</text>
+          <text class="tag {{item.statusTag}}">{{item.status}}</text>
+          <view wx:if="{{item.status === '待付'}}" class="btn btn-primary btn-sm pay-btn" data-id="{{item._id}}" bindtap="payBill">去缴纳</view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{!bills.length}}" class="empty">暂无账单</view>
+
+    <view wx:if="{{hasOwner === false}}" class="card">
+      <view class="btn btn-ghost" bindtap="initData">初始化数据 / 成为管理员</view>
+    </view>
+  </block>
+  <view class="foot-space"></view>
+</view>

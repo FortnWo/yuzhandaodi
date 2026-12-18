@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="tabbar">
+    <view wx:for="{{tabs}}" wx:key="*this" class="tab {{tab === index ? 'tab-active' : ''}}" data-tab="{{index}}" bindtap="switchTab">{{item}}</view>
+  </view>
+
+  <!-- 报表 -->
+  <block wx:if="{{tab === 0 && report}}">
+    <view class="card">
+      <view class="report-title">{{report.date}} 概览</view>
+      <view class="report-grid">
+        <view class="rg-item"><view class="rg-num">{{report.reservationCount}}</view><view class="muted">预约总数</view></view>
+        <view class="rg-item"><view class="rg-num">{{report.hardCount}}</view><view class="muted">硬名额</view></view>
+        <view class="rg-item"><view class="rg-num">{{report.softCount}}</view><view class="muted">软名额</view></view>
+        <view class="rg-item"><view class="rg-num">{{report.attendanceCount}}</view><view class="muted">到场人次</view></view>
+        <view class="rg-item"><view class="rg-num">{{report.activeCount}}</view><view class="muted">当前在场</view></view>
+        <view class="rg-item"><view class="rg-num">{{report.paidBillAmount}}</view><view class="muted">已收球费</view></view>
+      </view>
+      <view class="muted">未结清账单 {{report.unpaidBills}} 笔</view>
+    </view>
+  </block>
+
+  <!-- 配置 -->
+  <block wx:if="{{tab === 1 && form}}">
+    <view class="card">
+      <view class="section-title-in">场地与满员</view>
+      <view class="field-row"><text>拼场区场地数</text><input class="mini-input" type="number" value="{{form.courtsMixed}}" data-field="courtsMixed" bindinput="onInput" /></view>
+      <view class="field-row"><text>包场区场地数</text><input class="mini-input" type="number" value="{{form.courtsBooking}}" data-field="courtsBooking" bindinput="onInput" /></view>
+      <view class="field-row"><text>每场人数上限</text><input class="mini-input" type="number" value="{{form.capacityPerCourt}}" data-field="capacityPerCourt" bindinput="onInput" /></view>
+      <view class="field-row"><text>开灯阈值（人）</text><input class="mini-input" type="number" value="{{form.lightEvery}}" data-field="lightEvery" bindinput="onInput" /></view>
+      <view class="field-row"><text>缺席宽限（分钟）</text><input class="mini-input" type="number" value="{{form.graceMin}}" data-field="graceMin" bindinput="onInput" /></view>
+    </view>
+
+    <view class="card">
+      <view class="section-title-in">价格</view>
+      <view class="field-row"><text>拼场费</text><input class="mini-input" type="number" value="{{form.mixed}}" data-field="mixed" bindinput="onInput" /></view>
+      <view class="field-row"><text>晚上总球费</text><input class="mini-input" type="number" value="{{form.ballTotal}}" data-field="ballTotal" bindinput="onInput" /></view>
+      <view class="field-row"><text>女生球费优惠</text><input class="mini-input" type="number" value="{{form.ballFemaleDiscount}}" data-field="ballFemaleDiscount" bindinput="onInput" /></view>
+    </view>
+
+    <view class="card">
+      <view class="section-title-in">卡券价格</view>
+      <view class="sub-title muted">场次卡</view>
+      <view class="field-row"><text>上午场次卡</text><input class="mini-input" type="number" value="{{form.cardMixedAm}}" data-field="cardMixedAm" bindinput="onInput" /></view>
+      <view class="field-row"><text>下午场次卡</text><input class="mini-input" type="number" value="{{form.cardMixedPm}}" data-field="cardMixedPm" bindinput="onInput" /></view>
+      <view class="field-row"><text>晚上场次卡</text><input class="mini-input" type="number" value="{{form.cardMixedEve}}" data-field="cardMixedEve" bindinput="onInput" /></view>
+      <view class="sub-title muted">包场卡</view>
+      <view class="field-row"><text>上午包场卡</text><input class="mini-input" type="number" value="{{form.cardBookingAm}}" data-field="cardBookingAm" bindinput="onInput" /></view>
+      <view class="field-row"><text>下午包场卡</text><input class="mini-input" type="number" value="{{form.cardBookingPm}}" data-field="cardBookingPm" bindinput="onInput" /></view>
+      <view class="field-row"><text>晚上包场卡</text><input class="mini-input" type="number" value="{{form.cardBookingEve}}" data-field="cardBookingEve" bindinput="onInput" /></view>
+      <view class="muted hint">包场按时段按包场卡价格计费，用户端/前台购卡均按此价格</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title-in">场次时间</view>
+      <view class="field-row"><text>上午</text><view class="time-row"><input class="mini-input" value="{{form.s1s}}" data-field="s1s" bindinput="onInput" /><text class="muted">至</text><input class="mini-input" value="{{form.s1e}}" data-field="s1e" bindinput="onInput" /></view></view>
+      <view class="field-row"><text>下午</text><view class="time-row"><input class="mini-input" value="{{form.s2s}}" data-field="s2s" bindinput="onInput" /><text class="muted">至</text><input class="mini-input" value="{{form.s2e}}" data-field="s2e" bindinput="onInput" /></view></view>
+      <view class="field-row"><text>晚上</text><view class="time-row"><input class="mini-input" value="{{form.s3s}}" data-field="s3s" bindinput="onInput" /><text class="muted">至</text><input class="mini-input" value="{{form.s3e}}" data-field="s3e" bindinput="onInput" /></view></view>
+      <view class="btn btn-primary" bindtap="saveConfig">保存配置</view>
+    </view>
+
+    <view class="card">
+      <view class="btn btn-ghost" bindtap="syncCourts">同步场地数据</view>
+    </view>
+  </block>
+
+  <!-- 用户 -->
+  <block wx:if="{{tab === 2}}">
+    <view class="card" wx:for="{{users}}" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="r-name">{{item.nickname || '未命名'}} <text class="muted">· {{item.code}}</text></view>
+          <view class="muted">余额 {{item.balance}} {{item.hasUnpaidBill ? '· 有欠费' : ''}}</view>
+        </view>
+        <view wx:if="{{item.isSelf}}" class="self-tag">
+          <text class="tag tag-green">商家（我）</text>
+        </view>
+        <picker wx:else mode="selector" range="{{roleOptions}}" value="{{item.roleIndex}}" data-id="{{item._id}}" bindchange="onRoleChange">
+          <view class="picker-value">{{roleLabels[item.role]}} ▾</view>
+        </picker>
+      </view>
+    </view>
+    <view wx:if="{{!users.length}}" class="empty">暂无用户</view>
+  </block>
+
+  <view class="foot-space"></view>
+</view>

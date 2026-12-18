@@ -1,0 +1,39 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+.tip {
+  font-size: 24rpx;
+  color: #6b7280;
+  background: #ecfdf5;
+  border-radius: 16rpx;
+}
+.field {
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid #f2f4f7;
+}
+.field:last-of-type {
+  border-bottom: none;
+}
+.field-label {
+  font-size: 24rpx;
+  color: #8a8f99;
+  margin-bottom: 12rpx;
+}
+.field-value {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.field-hint {
+  font-size: 22rpx;
+  color: #ea7a0c;
+  margin-top: 8rpx;
+}
+.pay-hint {
+  background: #f5f6f8;
+  border-radius: 14rpx;
+  padding: 20rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  margin: 20rpx 0 28rpx;
+}

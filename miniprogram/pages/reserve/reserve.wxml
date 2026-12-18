@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="tip card">
+    <text>拼场预约到「某天某场次」，不指定场地；预约享优先入场权。满 {{capacity}} 人显示满员，入场决定权归前台。</text>
+  </view>
+
+  <view class="card" wx:if="{{config}}">
+    <view class="field">
+      <view class="field-label">日期</view>
+      <picker mode="selector" range="{{dates}}" range-key="label" value="{{dateIndex}}" bindchange="onDateChange">
+        <view class="field-value">{{dates[dateIndex].label}} ▾</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">场次</view>
+      <picker mode="selector" range="{{config.slots}}" range-key="name" value="{{slotIndex}}" bindchange="onSlotChange">
+        <view class="field-value">{{config.slots[slotIndex].name}}场（{{config.slots[slotIndex].start}}-{{config.slots[slotIndex].end}}）▾</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">缴费方式</view>
+      <picker mode="selector" range="{{payMethods}}" value="{{payIndex}}" bindchange="onPayChange">
+        <view class="field-value">{{payMethods[payIndex]}} ▾</view>
+      </picker>
+    </view>
+
+    <view class="field" wx:if="{{needArriveSlot}}">
+      <view class="field-label">预计到场时段</view>
+      <picker mode="selector" range="{{arriveSlots}}" value="{{arriveSlotIndex}}" bindchange="onArriveChange">
+        <view class="field-value">{{arriveSlots[arriveSlotIndex]}} ▾</view>
+      </picker>
+      <view class="field-hint">未付费预约超时未到场可被现场人员挤占</view>
+    </view>
+
+    <view class="pay-hint">
+      <text>{{payHint}}</text>
+    </view>
+
+    <view class="btn btn-primary" bindtap="submit">确认预约</view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+.page { min-height: 100vh; padding-top: 40rpx; }
+.center { text-align: center; }
+.code {
+  font-size: 96rpx; font-weight: 700; letter-spacing: 8rpx;
+  color: #0f7b6c; margin: 24rpx 0;
+}
+.gap { margin-top: 20rpx; }
+.tip { font-size: 24rpx; color: #6b7280; padding: 0 32rpx; line-height: 1.6; }

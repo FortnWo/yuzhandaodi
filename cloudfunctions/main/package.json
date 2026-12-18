@@ -1,0 +1,10 @@
+{
+  "name": "main",
+  "version": "1.0.0",
+  "description": "羽毛球俱乐部拼场/包场预约与实时人数统计",
+  "main": "index.js",
+  "dependencies": {
+    "sax": "1.2.4",
+    "wx-server-sdk": "~2.4.0"
+  }
+}
