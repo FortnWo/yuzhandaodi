@@ -11,6 +11,11 @@ miniprogram/env.js
 .env
 .env.*
 
+# 内部开发记录（仅本地保留，不上传仓库）
+FIXES.md
+REVIEW.md
+VERIFY.md
+
 # 日志与系统文件
 *.log
 npm-debug.log*
